@@ -1,0 +1,17 @@
+# Python dependencies.
+# Install on the TRUBA LOGIN node (which has internet) with scripts/setup_env.sh.
+
+# --- core: training + prediction ---
+# fasttext-wheel ships prebuilt binaries, so it installs without a compiler.
+# If it is unavailable in your environment, try plain "fasttext" instead.
+fasttext-wheel>=0.9.2
+numpy
+PyYAML
+
+# --- reading corpora ---
+pyarrow          # read FineWeb .parquet files
+zstandard        # read HPLT .jsonl.zst files
+
+# --- LLM labeling (only needed on the machine that calls Gemini; NOT on
+#     compute nodes). Safe to install everywhere. ---
+google-generativeai

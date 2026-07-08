@@ -1,0 +1,35 @@
+# configs/train.yaml
+# ------------------
+# All training settings in one place. Edit this file to experiment; you should
+# rarely need to touch the Python code.
+
+paths:
+  # Your labeled data (produced by labeling/merge_labels.py).
+  labeled: data/labeled.jsonl
+  # Where prepare_fasttext.py writes train.txt / valid.txt.
+  ft_dir: data/ft
+  # Where train.py saves the model.
+  model: models/quality_ft.bin
+
+split:
+  valid_ratio: 0.1   # fraction of labeled data held out for validation
+  seed: 42           # fixed seed -> reproducible train/valid split
+
+# fastText hyper-parameters. Sensible starting values for Turkish.
+# See train.py for what each one does.
+fasttext:
+  lr: 0.5            # learning rate
+  epoch: 25          # passes over the data
+  wordNgrams: 2      # use word bigrams (captures short phrases like "deneme bonusu")
+  dim: 100           # embedding size
+  minCount: 1        # keep even rare words (small dataset -> don't drop words)
+  # ---- character n-grams: THE key setting for Turkish morphology ----
+  minn: 3            # shortest character n-gram
+  maxn: 6            # longest character n-gram
+  # -------------------------------------------------------------------
+  loss: softmax      # good default for a few classes
+  bucket: 200000     # hashing bucket size for n-grams
+  thread: 4          # CPU threads (match --cpus-per-task in the SLURM script)
+
+predict:
+  keep_threshold: 0.5  # default decision threshold used by predict_shard.py

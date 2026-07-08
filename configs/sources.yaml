@@ -1,0 +1,20 @@
+# configs/sources.yaml
+# --------------------
+# Describes each corpus so the reader knows where the text/id/url live.
+# Both HPLT and FineWeb happen to use "text"/"id"/"url", so the defaults already
+# work — but if a future corpus uses different names, add it here.
+#
+# The sampler (labeling/sample_for_labeling.py) reads these field names.
+# File FORMAT is auto-detected from the extension (.jsonl / .jsonl.zst / .parquet),
+# so you do not need to declare it.
+
+sources:
+  hplt:
+    text_field: text
+    id_field: id
+    url_field: url
+
+  fineweb:
+    text_field: text
+    id_field: id
+    url_field: url

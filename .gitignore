@@ -1,0 +1,30 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# --- OS / editor ---
+.DS_Store
+.idea/
+.vscode/
+
+# --- Secrets (NEVER commit API keys) ---
+.env
+*.key
+
+# --- Trained models (large; regenerate with train.py) ---
+models/
+*.bin
+*.ftz
+
+# --- Generated pipeline outputs ---
+# NOTE: demo files data/sample_train.jsonl & data/sample_valid.jsonl ARE kept.
+data/ft/
+data/sample.jsonl
+data/labels.jsonl
+data/labeled.jsonl
+preds/
+logs/
+shards.txt
